@@ -2,18 +2,18 @@
 
 A Chrome extension that stops pages from opening unwanted tabs and blocks common ad networks. Built with [WXT](https://wxt.dev), React and TypeScript (Manifest V3). No data leaves your browser.
 
+<img src="docs/menu.png" width="340" alt="The extension menu: a dial showing 2 popups blocked, a switch to allow the site, and the blocked address with an Open button">
+
 ## Install
 
-You need [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io).
+1. [Download popup-ad-blocker.zip](https://github.com/waseem106/popup-blocker/releases/latest/download/popup-ad-blocker.zip) and unzip it. Keep the folder somewhere permanent, because Chrome runs the extension from it.
+2. Open `chrome://extensions` and turn on **Developer mode** (top right).
+3. Click **Load unpacked** and choose the unzipped folder (the one containing `manifest.json`).
+4. Refresh any tabs that were already open.
 
-```sh
-pnpm install
-pnpm build
-```
+Chrome will say the extension can read data on all websites. It needs that to catch popups on any site; nothing is collected or sent anywhere.
 
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and choose the `.output/chrome-mv3` folder.
-3. Refresh any tabs that were already open.
+**To update:** download the new ZIP, replace the files in the same folder, and press the reload arrow on `chrome://extensions`. Your settings are kept.
 
 ## What it does
 
@@ -34,9 +34,12 @@ pnpm build
 
 ## Development
 
+You need [Node.js](https://nodejs.org) and [pnpm](https://pnpm.io). Run `pnpm install` once. `pnpm build` puts the extension in `.output/chrome-mv3`.
+
 | Command | Purpose |
 |---|---|
 | `pnpm dev` | Opens a browser with the extension and reloads it as you edit |
+| `pnpm build` | Builds the extension |
 | `pnpm typecheck` | Checks the types |
 | `pnpm zip` | Packages the extension as a ZIP |
 

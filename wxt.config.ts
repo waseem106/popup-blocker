@@ -3,6 +3,8 @@ import { defineConfig } from "wxt"
 export default defineConfig({
   srcDir: "src",
   modules: ["@wxt-dev/module-react"],
+  // No version in the name, so the README download link always works.
+  zip: { artifactTemplate: "popup-ad-blocker.zip" },
   manifest: {
     name: "Popup & Ad Blocker",
     minimum_chrome_version: "119",
